@@ -24,9 +24,10 @@ and My grandfather is the noble Golden Retriever named Ben. When I was a child, 
 
 ### 📝 I’m currently learning
 
+- Next.js
 - TypeScript
 - English
-- Cloud Platform
+- Cloud Infra
 - ChatGPT, Claude, Gemini API
 
 ### 🍀 My favorite framework and library
@@ -39,6 +40,7 @@ and My grandfather is the noble Golden Retriever named Ben. When I was a child, 
   - PHP
 - Headless CMS
   - Payload
+  - MicroCMS
 - CMS
   - WordPress
 
