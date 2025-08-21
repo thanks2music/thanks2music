@@ -2,7 +2,7 @@
 
 [![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=thanks2music)](https://github.com/thanks2music/thanks2music)-->
 
-# Hi, I'm Yoshiyuki Ito 🙋‍♂️
+# Hi, I'm thanks2music 🙋‍♂️
 
 ![@thanks2music | Yoshiyuki Ito](https://i.gyazo.com/128458444fbbd367550f223c9790dbed.jpg)
 
