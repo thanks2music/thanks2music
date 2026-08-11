@@ -1,120 +1,105 @@
-# Hi 🙋‍♂️, I'm thanks2music 🎩
+# Hi 🙋‍♂️ I'm Yoshiyuki Ito (@thanks2music) 🎩
 
 [🇯🇵 日本語はこちら](./README.jp.md)
 
-## 💻 What I Build
-
-Experienced in **Next.js / TypeScript / Node.js / React / Google Cloud**.  
-I create systems, media, and tools that connect technology with human creativity.  
-Currently exploring **AI-driven workflows** and **JAMstack architectures**.
+**Web engineer in Fukuoka, Japan — remote for over 10 years.**
+I build my own AI-native development system — Claude Code plugins, skills, and agent harnesses — and use it to ship web applications and cloud infrastructure.
 
 ---
 
-### 🚀 Featured Project — Revolution
-**[Revolution](https://github.com/thanks2music/revolution)** is my personal monorepo exploring the next generation of web development.
+## 🤖 How I Build
 
-Built with **Next.js 15 (App Router)** + **TypeScript 5.9** + **React 19**,  
-it integrates a **Headless WordPress API** running on **Google Cloud Run**,  
-distributed through **Vercel + Cloudflare CDN**, and managed under a **pnpm + Turborepo** monorepo setup.
+Most of my work now runs through a development environment I authored and maintain myself, rather than an off-the-shelf setup:
 
-Revolution embodies my challenge to rebuild web media from zero in the AI era —  
-combining design, automation, and human creativity.
+- **Self-authored Claude Code toolkit** — a plugin marketplace (5 plugins), 30+ skills, and 5 subagents, all version-controlled with CI validation and automated releases. A single bootstrap script restores the whole environment on a new machine.
+- **Agent harness in daily use** — Anthropic's *Planner → Generator → Evaluator* pattern implemented as subagents, with a 5-axis scored gate deciding pass/fail before work comes back to me.
+- **Multi-AI cross review** — Claude Code and Codex review each other's output and iterate until both approve.
+- **Automated PR review in CI** — `claude[bot]` via `anthropics/claude-code-action`, verified across 3 repositories.
+- **MCP-driven tooling** — ~17 MCP servers in daily use. Browser automation MCPs were selected by measured token cost, not by reputation.
+- **Spec-driven → schema-driven → test-driven, each doing a different job** — `spec → plan → tasks` settles *what* to build; Zod schemas act as a single source of truth at every I/O boundary to settle *how*; tests verify. Hooks enforce formatting and run the suite on session stop.
+- **Test rigor scaled to determinism** — classic Red→Green→Refactor is mandatory for pure functions, contract tests for side-effect boundaries, golden files for pipeline stages, and LLM output is asserted only on extractable facts. Putting deterministic assertions on non-deterministic output buys nothing but flaky suites.
 
----
-
-### 🧰 Tech Stack Highlights
-- **Frontend:** Next.js / React / TypeScript / Tailwind CSS  
-- **Backend:** Node.js / Deno / Bun / Express / Firebase / PHP 
-- **Infra:** Google Cloud Run / Cloud SQL / Docker / Vercel
-- **CMS:** Headless WordPress / Payload / MicroCMS  
-- **Others:** GraphQL / LLM CLI(Claude Code, OpenAI Codex) / AI API (ChatGPT, Grok, Gemini) / GitHub Actions  
+I keep a public, continuously updated record of what works and what doesn't in **[jarvis](https://github.com/thanks2music/jarvis)**.
 
 ---
 
-#### 🌿 Side Projects
-If you're curious, you can also check out some of my small side experiments:  
-- 🪞 [Treasured Words](https://github.com/thanks2music/treasured-words): a digital quote archive for motivation.  
-- ⚙️ [dotfiles-rere](https://github.com/thanks2music/dotfiles-rere): my personal development environment setup.  
+## 🚀 Featured — Revolution
+
+**[Revolution](https://github.com/thanks2music/revolution)** is my personal monorepo: a web media platform with an LLM article-generation pipeline at its core.
+
+The premise is simple. I once wrote over 10,000 articles by hand. Revolution encodes that experience into modular YAML templates and an 18-step pipeline — **RSS / URL → pipeline → MDX → GitHub PR → static site**. Articles have no database; everything is generated as MDX and served via SSG.
+
+| Layer | Stack |
+|---|---|
+| Frontend | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS · Zod — on Vercel |
+| AI Writer | Next.js + Express 5 · multi-LLM (Claude · OpenAI · Gemini) — on Cloud Run |
+| Monorepo | pnpm 10 + Turborepo 2.5 · Node 24 |
+| Ops | Firebase Auth · Secret Manager · Cloudflare CDN · GitHub Actions |
 
 ---
 
-📬 Contact: [thanks2music@gmail.com](mailto:thanks2music@gmail.com)  
-🐦 X (Twitter): [@thanks2music](https://x.com/thanks2music)
+## 🛠️ Building & Maintaining
+
+What I've actually been working on over the past year:
+
+| Project | What it is | Stack | Status |
+|---|---|---|---|
+| **[revolution](https://github.com/thanks2music/revolution)** | Web media platform with an LLM article pipeline | Next.js 16 · React 19 · Turborepo · Cloud Run | Public · Active |
+| **[jarvis](https://github.com/thanks2music/jarvis)** | Experiments and best practices for AI-driven development | Docs · Shell | Public · Active |
+| **[preludex](https://github.com/thanks2music/preludex)** | CLI that downloads documentation sites as LLM-ready Markdown | TypeScript · Playwright · [npm](https://www.npmjs.com/package/preludex) · MIT | Public |
+| **[dotfiles-rere](https://github.com/thanks2music/dotfiles-rere)** | My dev environment, restorable on a new Mac via `setup.sh` | Shell · Zsh | Public |
+| **avengers** | Monorepo for my AI tooling — plugin marketplace, skills, subagents | Shell · release-please CI | Private |
+| **refrain** | Screenshot sharing tool on my own domain | Bun · Cloudflare Workers + R2 | In development |
 
 ---
 
-## 🐾  Who I Am
+## 🧰 Tech Stack
 
-I'm a web developer living in Fukuoka, Japan, with my wife, cat “Mika,” and toy poodle “Yoru.”  
-I love family, animals, anime, music, and programming.
-My grandfather figure was a noble Golden Retriever named Ven(Ben). When I was a child, I was taught by my beloved Ben that “the world is WE ARE ALL ONE, so be kind to others.”
+| Area | Stack |
+|---|---|
+| **Languages** | TypeScript · PHP 8.4 · JavaScript · Shell |
+| **Frontend** | Next.js 16 (App Router) · React 19 · Tailwind CSS · Zod · SWR |
+| **Runtime / Tooling** | Node 24 · Bun · pnpm · Turborepo |
+| **Backend** | Laravel 12 · Express 5 · Firebase Functions v2 · Drizzle ORM · PostgreSQL · Supabase |
+| **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
+| **Other Cloud** | Google Cloud (Cloud Run · Functions gen2 · Firebase) · Cloudflare Workers/R2 · Vercel |
+| **IaC / CI/CD** | Terraform · Docker · GitHub Actions (OIDC-authenticated, environment-separated deploys) |
+| **AI / Agents** | Claude API · OpenAI API · Gemini API · Claude Code · Codex · MCP |
+| **Testing** | Jest · Vitest · PHPUnit · Playwright · contract & golden-file tests |
 
-### 🦮 WE ARE ALL ONE 🐈 
+---
+
+## 📌 Background
+
+I've been a web engineer for over a decade, fully remote the whole time.
+
+On the infrastructure side, I design and operate production AWS environments for client projects — ECS Fargate services behind an ALB, PostgreSQL and Valkey in private subnets, CloudFront in front, all provisioned with Terraform and deployed through OIDC-authenticated GitHub Actions. On the application side, I work primarily in PHP/Laravel and TypeScript/Next.js.
+
+Earlier in my career I launched a web media site on my own — writing the code, the articles, the ads, and the support replies myself. At its peak it reached roughly 3 million monthly users, and I wrote over 10,000 articles along the way. That experience is what the LLM pipeline in Revolution is built on top of.
+
+---
+
+## 📬 Contact
+
+- ✉️ [thanks2music@gmail.com](mailto:thanks2music@gmail.com)
+- 🐦 X (Twitter): [@thanks2music](https://x.com/thanks2music)
+
+---
+
+## 🦮 WE ARE ALL ONE 🐈
+
+I live in Fukuoka with my wife, our cat **Mika**, and our toy poodle **Yoru**.
+
+When I was a child, a noble golden retriever named **Ven (Ben)** taught me something I still carry:
+
+> The world is **WE ARE ALL ONE**. So be kind to others.
 
 <table>
   <tr>
-    <td align="center"><img src="https://gyazo.com/9618bff176230ac3633fe5cf93f8ed6a/raw" width="300" alt="Ben" />Ven(Ben)</td>
-    <td align="center"><img src="https://gyazo.com/59e323f074e546ccf7a8d2d4a556e2a7/raw" width="300" alt="Mika" />Mika</td>
-    <td align="center"><img src="https://gyazo.com/2564df60168c0cce49c9a66f1215ff96/raw" width="300" alt="Yoru" />Yoru</td>
+    <td align="center"><img src="./assets/ben.jpg" width="300" alt="Ven (Ben)" /><br />Ven (Ben)</td>
+    <td align="center"><img src="./assets/mika.jpg" width="300" alt="Mika" /><br />Mika</td>
+    <td align="center"><img src="./assets/yoru.jpg" width="300" alt="Yoru" /><br />Yoru</td>
   </tr>
 </table>
 
-### 🏀 My hobbies
-
-If I listed everything I love, the list would never end, so here are just a few of my favorites:
-
-#### 🎹 Music I Often Listen To
-
-I generally prefer listening to international music over Japanese music.
-The reason is that I often listen to music while working or focusing on tasks, and lyrics in my native language, Japanese, can sometimes interfere with my thinking.
-That’s why I tend to choose music without lyrics or in foreign languages—like piano, jazz, or swing.
-
-Of course, I’m still familiar with many popular Japanese artists, bands, and anime songs!
-Here are some of the genres I often listen to:
-
-- Electronic
-- Rock
-- Piano
-- Jazz
-- Swing
-- Hip-hop
-- Indie
-- Punk
-- Hardcore
-- Drum and Bass
-- Dubstep
-
-
-#### :octocat: Musician
-
-- 🎧 Daft Punk
-- 👜 Bag Raiders
-- 🐟 Sakanaction
-- 🎹 Nikolai Kapustin
-- 🆒 Social Distortion
-- 🏄 Satanic Surfers
-
-### 📖 Manga
-
-- 🗾 Tokyo Ghoul
-- 🏀 SLAM DUNK
-- 🎵 BLUE GIANT
-- 🏐 Haikyuu!!
-- Attack on Titan
-- Ranking of Kings
-- Land of the Lustrous
-- BECK
-- Fullmetal Alchemist
-- Dorohedoro
-- March Comes in Like a Lion
-
-### 📺 Anime
-
-- Jujutsu Kaisen
-- Chainsaw Man
-- Steins;Gate
-- Code Geass
-- Made in Abyss
-- Cowboy Bebop
-
-...and more! 
+Off-hours: jazz and piano while I work, basketball, and a very long list of manga — [more about me →](./ABOUT.md)
