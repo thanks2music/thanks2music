@@ -31,9 +31,9 @@ The premise is simple. I once wrote over 10,000 articles by hand. Revolution enc
 
 | Layer | Stack |
 |---|---|
-| Frontend | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS · Zod — on Vercel |
-| AI Writer | Next.js + Express 5 · multi-LLM (Claude · OpenAI · Gemini) — on Cloud Run |
-| Monorepo | pnpm 10 + Turborepo 2.5 · Node 24 |
+| Frontend | Next.js (App Router) · React · TypeScript · Tailwind CSS · Zod — on Vercel |
+| AI Writer | Next.js + Express · multi-LLM (Claude · OpenAI · Gemini) — on Cloud Run |
+| Monorepo | pnpm + Turborepo · Node.js |
 | Ops | Firebase Auth · Secret Manager · Cloudflare CDN · GitHub Actions |
 
 ---
@@ -44,7 +44,7 @@ What I've actually been working on over the past year:
 
 | Project | What it is | Stack | Status |
 |---|---|---|---|
-| **[revolution](https://github.com/thanks2music/revolution)** | Web media platform with an LLM article pipeline | Next.js 16 · React 19 · Turborepo · Cloud Run | Public · Active |
+| **[revolution](https://github.com/thanks2music/revolution)** | Web media platform with an LLM article pipeline | Next.js · React · Turborepo · Cloud Run | Public · Active |
 | **[jarvis](https://github.com/thanks2music/jarvis)** | Experiments and best practices for AI-driven development | Docs · Shell | Public · Active |
 | **[preludex](https://github.com/thanks2music/preludex)** | CLI that downloads documentation sites as LLM-ready Markdown | TypeScript · Playwright · [npm](https://www.npmjs.com/package/preludex) · MIT | Public |
 | **[dotfiles-rere](https://github.com/thanks2music/dotfiles-rere)** | My dev environment, restorable on a new Mac via `setup.sh` | Shell · Zsh | Public |
@@ -57,10 +57,10 @@ What I've actually been working on over the past year:
 
 | Area | Stack |
 |---|---|
-| **Languages** | TypeScript · PHP 8.4 · JavaScript · Shell |
-| **Frontend** | Next.js 16 (App Router) · React 19 · Tailwind CSS · Zod · SWR |
-| **Runtime / Tooling** | Node 24 · Bun · pnpm · Turborepo |
-| **Backend** | Laravel 12 · Express 5 · Firebase Functions v2 · Drizzle ORM · PostgreSQL · Supabase |
+| **Languages** | TypeScript · PHP · JavaScript · Shell |
+| **Frontend** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
+| **Runtime / Tooling** | Node.js · Bun · pnpm · Turborepo |
+| **Backend** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **Other Cloud** | Google Cloud (Cloud Run · Functions gen2 · Firebase) · Cloudflare Workers/R2 · Vercel |
 | **IaC / CI/CD** | Terraform · Docker · GitHub Actions (OIDC-authenticated, environment-separated deploys) |

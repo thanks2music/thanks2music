@@ -33,9 +33,9 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 | レイヤー | 技術 |
 |---|---|
-| フロントエンド | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS · Zod — Vercel |
-| AI Writer | Next.js + Express 5 · マルチ LLM（Claude · OpenAI · Gemini）— Cloud Run |
-| モノレポ | pnpm 10 + Turborepo 2.5 · Node 24 |
+| フロントエンド | Next.js (App Router) · React · TypeScript · Tailwind CSS · Zod — Vercel |
+| AI Writer | Next.js + Express · マルチ LLM（Claude · OpenAI · Gemini）— Cloud Run |
+| モノレポ | pnpm + Turborepo · Node.js |
 | 運用 | Firebase Auth · Secret Manager · Cloudflare CDN · GitHub Actions |
 
 ---
@@ -44,7 +44,7 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 | プロジェクト | 内容 | 技術 | 状態 |
 |---|---|---|---|
-| **[revolution](https://github.com/thanks2music/revolution)** | LLM 記事生成パイプライン付き Web メディア基盤 | Next.js 16 · React 19 · Turborepo · Cloud Run | Public · 開発中 |
+| **[revolution](https://github.com/thanks2music/revolution)** | LLM 記事生成パイプライン付き Web メディア基盤 | Next.js · React · Turborepo · Cloud Run | Public · 開発中 |
 | **[jarvis](https://github.com/thanks2music/jarvis)** | AI 駆動開発の検証とベストプラクティスの記録 | Docs · Shell | Public · 開発中 |
 | **[preludex](https://github.com/thanks2music/preludex)** | ドキュメントサイトを LLM 向け Markdown で取得する CLI | TypeScript · Playwright · [npm](https://www.npmjs.com/package/preludex) · MIT | Public |
 | **[dotfiles-rere](https://github.com/thanks2music/dotfiles-rere)** | 開発環境の設定一式。`setup.sh` で新しい Mac に復元できる | Shell · Zsh | Public |
@@ -57,10 +57,10 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 | 領域 | 技術 |
 |---|---|
-| **言語** | TypeScript · PHP 8.4 · JavaScript · Shell |
-| **フロントエンド** | Next.js 16 (App Router) · React 19 · Tailwind CSS · Zod · SWR |
-| **ランタイム / ツール** | Node 24 · Bun · pnpm · Turborepo |
-| **バックエンド** | Laravel 12 · Express 5 · Firebase Functions v2 · Drizzle ORM · PostgreSQL · Supabase |
+| **言語** | TypeScript · PHP · JavaScript · Shell |
+| **フロントエンド** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
+| **ランタイム / ツール** | Node.js · Bun · pnpm · Turborepo |
+| **バックエンド** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **その他クラウド** | Google Cloud（Cloud Run · Functions gen2 · Firebase）· Cloudflare Workers/R2 · Vercel |
 | **IaC / CI/CD** | Terraform · Docker · GitHub Actions（OIDC 認証・環境分離デプロイ） |
