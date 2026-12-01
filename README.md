@@ -56,15 +56,15 @@ What I've actually been working on over the past year:
 
 | Area | Stack |
 |---|---|
-| **Languages** | TypeScript · PHP · JavaScript · Python · Shell |
+| **Languages** | TypeScript · JavaScript · Python · Shell · PHP |
 | **Frontend** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
 | **Runtime / Tooling** | Node.js · Bun · pnpm · Turborepo · Biome |
-| **Backend** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
+| **Backend** | Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase · Laravel |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **Other Cloud** | Google Cloud (Cloud Run · Functions gen2 · Firebase) · Cloudflare Workers/R2 · Vercel |
 | **IaC / CI/CD** | Terraform · Docker · GitHub Actions (OIDC-authenticated, environment-separated deploys) |
 | **AI / Agents** | Claude API · OpenAI API · Gemini API · Claude Code · Codex · MCP |
-| **Testing** | Jest · Vitest · PHPUnit · Playwright · contract & golden-file tests |
+| **Testing** | Jest · Vitest · Playwright · PHPUnit · contract & golden-file tests |
 
 ---
 
@@ -72,7 +72,7 @@ What I've actually been working on over the past year:
 
 I've been a web engineer for over a decade, fully remote the whole time.
 
-On the infrastructure side, I design and operate production AWS environments for client projects — ECS Fargate services behind an ALB, PostgreSQL and Valkey in private subnets, CloudFront in front, all provisioned with Terraform and deployed through OIDC-authenticated GitHub Actions. On the application side, I work primarily in PHP/Laravel and TypeScript/Next.js.
+On the infrastructure side, I design and operate production AWS environments for client projects — ECS Fargate services behind an ALB, PostgreSQL and Valkey in private subnets, CloudFront in front, all provisioned with Terraform and deployed through OIDC-authenticated GitHub Actions. On the application side, I work primarily in TypeScript/Next.js, and also in PHP/Laravel.
 
 Earlier in my career I launched a web media site on my own — writing the code, the articles, the ads, and the support replies myself. At its peak it reached roughly 3 million monthly users, and I wrote over 10,000 articles along the way. That experience is what the LLM pipeline in Revolution is built on top of.
 

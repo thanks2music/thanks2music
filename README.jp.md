@@ -56,15 +56,15 @@ AI エージェントは、補完ツールではなく、仕事を任せられ�
 
 | 領域 | 技術 |
 |---|---|
-| **言語** | TypeScript · PHP · JavaScript · Python · Shell |
+| **言語** | TypeScript · JavaScript · Python · Shell · PHP |
 | **フロントエンド** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
 | **ランタイム / ツール** | Node.js · Bun · pnpm · Turborepo · Biome |
-| **バックエンド** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
+| **バックエンド** | Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase · Laravel |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **その他クラウド** | Google Cloud（Cloud Run · Functions gen2 · Firebase）· Cloudflare Workers/R2 · Vercel |
 | **IaC / CI/CD** | Terraform · Docker · GitHub Actions（OIDC 認証・環境分離デプロイ） |
 | **AI / エージェント** | Claude API · OpenAI API · Gemini API · Claude Code · Codex · MCP |
-| **テスト** | Jest · Vitest · PHPUnit · Playwright · contract / golden-file test |
+| **テスト** | Jest · Vitest · Playwright · PHPUnit · contract / golden-file test |
 
 ---
 
@@ -72,7 +72,7 @@ AI エージェントは、補完ツールではなく、仕事を任せられ�
 
 10 年以上、フルリモートの Web エンジニアとして働いてきました。
 
-インフラ面では、クライアント案件で本番 AWS 環境の設計・運用を担当しています。ALB 配下の ECS Fargate サービス、プライベートサブネットの PostgreSQL と Valkey、その前段の CloudFront。これらを Terraform でプロビジョニングし、OIDC 認証の GitHub Actions からデプロイする構成です。アプリケーション側は主に PHP/Laravel と TypeScript/Next.js を扱っています。
+インフラ面では、クライアント案件で本番 AWS 環境の設計・運用を担当しています。ALB 配下の ECS Fargate サービス、プライベートサブネットの PostgreSQL と Valkey、その前段の CloudFront。これらを Terraform でプロビジョニングし、OIDC 認証の GitHub Actions からデプロイする構成です。アプリケーション側は主に TypeScript/Next.js で、PHP/Laravel も扱っています。
 
 以前は Web メディアを一人で立ち上げ、コードも記事も広告も問い合わせ対応もすべて自分で書いていました。最盛期で月間 300 万ユーザーほど、累計 1 万記事以上。Revolution の LLM パイプラインは、その経験の上に組み立てています。
 
