@@ -11,15 +11,13 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 ## 🤖 How I Build — どう作っているか
 
-現在の開発の大半は、既製の環境ではなく、自分で作って保守している開発システムの上で回しています。
+AI エージェントは、補完ツールではなく、仕事を任せられる同僚として扱っています。開発環境もその前提で組み上げました。
 
-- **Claude Code のツールキットを自作** — プラグインマーケットプレイス（5 プラグイン）、30 本以上のスキル、5 つの SubAgent をすべてバージョン管理し、CI 検証と自動リリースを通している。新しい Mac でもブートストラップスクリプト 1 本で環境が復元できる
-- **エージェントハーネスの実運用** — Anthropic の *Planner → Generator → Evaluator* パターンを SubAgent として実装。5 軸スコアの閾値ゲートで合否を判定してから手元に返ってくる
-- **マルチ AI クロスレビュー** — Claude Code と Codex に互いの出力をレビューさせ、双方が Approved になるまで往復させる
-- **CI での PR 自動レビュー** — `anthropics/claude-code-action` による `claude[bot]`。3 リポジトリで実機検証済み
-- **MCP 中心のツール運用** — 常用 MCP サーバーは約 17。ブラウザ操作系 MCP は評判ではなく実測トークンコストで選定した
-- **仕様駆動 → スキーマ駆動 → テスト駆動を、役割ごとに使い分ける** — `spec → plan → tasks` で「何を作るか」を確定し、全入出力境界の Zod スキーマを単一の真実源として「どう作るか」を固定し、テストで検証する。フォーマット強制とセッション終了時のテスト実行は hooks に任せている
-- **テストの厳格さは決定性に合わせて変える** — 純粋関数には古典的な Red→Green→Refactor を必須、外部副作用の境界には contract test、パイプライン段階には golden file、LLM 出力は抽出可能な事実だけを assert する。非決定的な出力に決定的なアサーションを当てても、壊れやすいテストが増えるだけである
+- **使う道具は自分で作る** — Claude Code の環境（プラグイン・スキル・SubAgent・hooks）は、プロダクトと同じようにバージョン管理してリリースしている。新しいマシンでもスクリプト 1 本で復元できる
+- **作業はエージェント、完了の判定はゲート** — *Planner → Generator → Evaluator* のハーネス、別の AI によるクロスレビュー、CI で全 PR をレビューする `claude[bot]`。手元に届くのは、チェックを通った後の成果物だけ
+- **記憶より一次情報** — エージェントは作業の前に公式ドキュメントを読む。私が間違っているときは、同調せずに指摘するよう指示している
+- **仕様・スキーマ・テストは、それぞれ別の問いに答える** — 仕様が「何を作るか」、入出力境界のスキーマが「どう作るか」を決め、テストが検証する。テストの厳格さは、コードがどれだけ決定的かに合わせて変える
+- **舵を握るのは人間** — 設計・判断・責任は自分が持つ。本番にそのまま反映されるマージは、人が行う
 
 うまくいったこと・いかなかったことは、公開リポジトリ **[jarvis](https://github.com/thanks2music/jarvis)** に継続的に記録しています。
 
@@ -29,7 +27,7 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 **[Revolution](https://github.com/thanks2music/revolution)** は、LLM 記事生成パイプラインを中核に据えた Web メディア基盤の個人モノレポです。
 
-発想は単純で、かつて手作業で 1 万記事以上を書いた経験を、モジュール化した YAML テンプレートと 18 ステップのパイプラインに落とし込みました。**RSS / URL → パイプライン → MDX → GitHub PR → 静的サイト**という流れです。記事はデータベースを持たず、すべて MDX として生成し SSG で配信します。
+発想は単純で、かつて手作業で 1 万記事以上を書いた経験を、モジュール化した YAML テンプレートと多段のパイプラインに落とし込みました。**RSS / URL → パイプライン → MDX → GitHub PR → 静的サイト**という流れです。記事はデータベースを持たず、すべて MDX として生成し SSG で配信します。
 
 | レイヤー | 技術 |
 |---|---|
@@ -42,14 +40,15 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 ## 🛠️ Building & Maintaining — 直近 1 年に触っているもの
 
-| プロジェクト | 内容 | 技術 | 状態 |
-|---|---|---|---|
-| **[revolution](https://github.com/thanks2music/revolution)** | LLM 記事生成パイプライン付き Web メディア基盤 | Next.js · React · Turborepo · Cloud Run | Public · 開発中 |
-| **[jarvis](https://github.com/thanks2music/jarvis)** | AI 駆動開発の検証とベストプラクティスの記録 | Docs · Shell | Public · 開発中 |
-| **[preludex](https://github.com/thanks2music/preludex)** | ドキュメントサイトを LLM 向け Markdown で取得する CLI | TypeScript · Playwright · [npm](https://www.npmjs.com/package/preludex) · MIT | Public |
-| **[dotfiles-rere](https://github.com/thanks2music/dotfiles-rere)** | 開発環境の設定一式。`setup.sh` で新しい Mac に復元できる | Shell · Zsh | Public |
-| **avengers** | AI ツール群のモノレポ。プラグインマーケットプレイス・スキル・SubAgent | Shell · release-please CI | Private |
-| **refrain** | 独自ドメインで動かすスクリーンショット共有ツール | Bun · Cloudflare Workers + R2 | 開発中 |
+| プロジェクト | 内容 | 技術 |
+|---|---|---|
+| **[revolution](https://github.com/thanks2music/revolution)** | LLM 記事生成パイプライン付き Web メディア基盤 | Next.js · React · Turborepo · Cloud Run |
+| **[jarvis](https://github.com/thanks2music/jarvis)** | AI 駆動開発の検証とベストプラクティスの記録 | Docs · Shell |
+| **[tony-stark-labs](https://github.com/thanks2music/tony-stark-labs)** | 個人開発ツールの polyglot モノレポ。最初のアプリは、スクリーンショット共有ツールの **refrain** | Bun · Turborepo · Biome · Cloudflare Workers + R2 |
+| **[heatcheck](https://github.com/thanks2music/heatcheck)** | フレームワークのトレンド。各フレームワークが新しく得た GitHub スターのシェアを月ごとに比べる — [公開サイト](https://thanks2music.github.io/heatcheck/) | TypeScript · GitHub Pages · Actions（データを毎月更新） |
+| **[languish](https://github.com/thanks2music/languish)** | プログラミング言語のトレンド。[tjpalmer/languish](https://github.com/tjpalmer/languish) の fork で、元のデータ源が途絶えた後、GitHub 公式の [Innovation Graph](https://github.com/github/innovationgraph) に切り替えて復活させた — [公開サイト](https://thanks2music.github.io/languish/) | TypeScript · GitHub Pages · Actions（データを毎月更新） |
+| **[dotfiles](https://github.com/thanks2music/dotfiles)** | 開発環境の設定一式。`setup.sh` で新しい Mac に復元できる | Shell · Zsh |
+| **avengers** *(private)* | AI ツール群のモノレポ。プラグインマーケットプレイス・スキル・SubAgent | Shell · Python · release-please CI |
 
 ---
 
@@ -57,15 +56,15 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 | 領域 | 技術 |
 |---|---|
-| **言語** | TypeScript · PHP · JavaScript · Shell |
+| **言語** | TypeScript · JavaScript · Python · Shell · PHP |
 | **フロントエンド** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
-| **ランタイム / ツール** | Node.js · Bun · pnpm · Turborepo |
-| **バックエンド** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
+| **ランタイム / ツール** | Node.js · Bun · pnpm · Turborepo · Biome |
+| **バックエンド** | Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase · Laravel |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **その他クラウド** | Google Cloud（Cloud Run · Functions gen2 · Firebase）· Cloudflare Workers/R2 · Vercel |
 | **IaC / CI/CD** | Terraform · Docker · GitHub Actions（OIDC 認証・環境分離デプロイ） |
 | **AI / エージェント** | Claude API · OpenAI API · Gemini API · Claude Code · Codex · MCP |
-| **テスト** | Jest · Vitest · PHPUnit · Playwright · contract / golden-file test |
+| **テスト** | Jest · Vitest · Playwright · PHPUnit · contract / golden-file test |
 
 ---
 
@@ -73,7 +72,7 @@ Claude Code のプラグイン・スキル・エージェントハーネスを�
 
 10 年以上、フルリモートの Web エンジニアとして働いてきました。
 
-インフラ面では、クライアント案件で本番 AWS 環境の設計・運用を担当しています。ALB 配下の ECS Fargate サービス、プライベートサブネットの PostgreSQL と Valkey、その前段の CloudFront。これらを Terraform でプロビジョニングし、OIDC 認証の GitHub Actions からデプロイする構成です。アプリケーション側は主に PHP/Laravel と TypeScript/Next.js を扱っています。
+インフラ面では、クライアント案件で本番 AWS 環境の設計・運用を担当しています。ALB 配下の ECS Fargate サービス、プライベートサブネットの PostgreSQL と Valkey、その前段の CloudFront。これらを Terraform でプロビジョニングし、OIDC 認証の GitHub Actions からデプロイする構成です。アプリケーション側は主に TypeScript/Next.js で、PHP/Laravel も扱っています。
 
 以前は Web メディアを一人で立ち上げ、コードも記事も広告も問い合わせ対応もすべて自分で書いていました。最盛期で月間 300 万ユーザーほど、累計 1 万記事以上。Revolution の LLM パイプラインは、その経験の上に組み立てています。
 
