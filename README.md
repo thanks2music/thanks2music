@@ -9,15 +9,13 @@ I build my own AI-native development system — Claude Code plugins, skills, and
 
 ## 🤖 How I Build
 
-Most of my work now runs through a development environment I authored and maintain myself, rather than an off-the-shelf setup:
+I treat AI agents as capable colleagues I delegate to — and I've built the environment around that.
 
-- **Self-authored Claude Code toolkit** — a plugin marketplace (5 plugins), 30+ skills, and 5 subagents, all version-controlled with CI validation and automated releases. A single bootstrap script restores the whole environment on a new machine.
-- **Agent harness in daily use** — Anthropic's *Planner → Generator → Evaluator* pattern implemented as subagents, with a 5-axis scored gate deciding pass/fail before work comes back to me.
-- **Multi-AI cross review** — Claude Code and Codex review each other's output and iterate until both approve.
-- **Automated PR review in CI** — `claude[bot]` via `anthropics/claude-code-action`, verified across 3 repositories.
-- **MCP-driven tooling** — ~17 MCP servers in daily use. Browser automation MCPs were selected by measured token cost, not by reputation.
-- **Spec-driven → schema-driven → test-driven, each doing a different job** — `spec → plan → tasks` settles *what* to build; Zod schemas act as a single source of truth at every I/O boundary to settle *how*; tests verify. Hooks enforce formatting and run the suite on session stop.
-- **Test rigor scaled to determinism** — classic Red→Green→Refactor is mandatory for pure functions, contract tests for side-effect boundaries, golden files for pipeline stages, and LLM output is asserted only on extractable facts. Putting deterministic assertions on non-deterministic output buys nothing but flaky suites.
+- **I build the tools I build with** — my Claude Code setup (plugins, skills, subagents, hooks) is versioned and released like a product, and restores on a new machine with one script.
+- **Agents do the work; gates decide when it's done** — a *Planner → Generator → Evaluator* harness, a second AI cross-reviewing the first, and `claude[bot]` reviewing every PR in CI. Work reaches me after it has been checked, not before.
+- **Primary sources over memory** — agents read the official docs before acting, and are told to push back when I'm wrong instead of agreeing with me.
+- **Spec, schema, test — each settles a different question** — specs settle *what*, schemas at every I/O boundary settle *how*, and tests verify, with rigor matched to how deterministic the code is.
+- **Humans at the helm** — design, decisions, and accountability stay with me. Anything that merges straight into production is merged by a person.
 
 I keep a public, continuously updated record of what works and what doesn't in **[jarvis](https://github.com/thanks2music/jarvis)**.
 
@@ -27,7 +25,7 @@ I keep a public, continuously updated record of what works and what doesn't in *
 
 **[Revolution](https://github.com/thanks2music/revolution)** is my personal monorepo: a web media platform with an LLM article-generation pipeline at its core.
 
-The premise is simple. I once wrote over 10,000 articles by hand. Revolution encodes that experience into modular YAML templates and an 18-step pipeline — **RSS / URL → pipeline → MDX → GitHub PR → static site**. Articles have no database; everything is generated as MDX and served via SSG.
+The premise is simple. I once wrote over 10,000 articles by hand. Revolution encodes that experience into modular YAML templates and a multi-step pipeline — **RSS / URL → pipeline → MDX → GitHub PR → static site**. Articles have no database; everything is generated as MDX and served via SSG.
 
 | Layer | Stack |
 |---|---|
@@ -42,14 +40,15 @@ The premise is simple. I once wrote over 10,000 articles by hand. Revolution enc
 
 What I've actually been working on over the past year:
 
-| Project | What it is | Stack | Status |
-|---|---|---|---|
-| **[revolution](https://github.com/thanks2music/revolution)** | Web media platform with an LLM article pipeline | Next.js · React · Turborepo · Cloud Run | Public · Active |
-| **[jarvis](https://github.com/thanks2music/jarvis)** | Experiments and best practices for AI-driven development | Docs · Shell | Public · Active |
-| **[preludex](https://github.com/thanks2music/preludex)** | CLI that downloads documentation sites as LLM-ready Markdown | TypeScript · Playwright · [npm](https://www.npmjs.com/package/preludex) · MIT | Public |
-| **[dotfiles-rere](https://github.com/thanks2music/dotfiles-rere)** | My dev environment, restorable on a new Mac via `setup.sh` | Shell · Zsh | Public |
-| **avengers** | Monorepo for my AI tooling — plugin marketplace, skills, subagents | Shell · release-please CI | Private |
-| **refrain** | Screenshot sharing tool on my own domain | Bun · Cloudflare Workers + R2 | In development |
+| Project | What it is | Stack |
+|---|---|---|
+| **[revolution](https://github.com/thanks2music/revolution)** | Web media platform with an LLM article pipeline | Next.js · React · Turborepo · Cloud Run |
+| **[jarvis](https://github.com/thanks2music/jarvis)** | Experiments and best practices for AI-driven development | Docs · Shell |
+| **[tony-stark-labs](https://github.com/thanks2music/tony-stark-labs)** | Polyglot monorepo for my personal tools. First app: **refrain**, a screenshot-sharing tool | Bun · Turborepo · Biome · Cloudflare Workers + R2 |
+| **[heatcheck](https://github.com/thanks2music/heatcheck)** | Framework trends: each framework's share of new GitHub stars, month by month — [live site](https://thanks2music.github.io/heatcheck/) | TypeScript · GitHub Pages · Actions (monthly data refresh) |
+| **[languish](https://github.com/thanks2music/languish)** | Programming language trends. A fork of [tjpalmer/languish](https://github.com/tjpalmer/languish), revived on official [GitHub Innovation Graph](https://github.com/github/innovationgraph) data after the original's sources ran dry — [live site](https://thanks2music.github.io/languish/) | TypeScript · GitHub Pages · Actions (monthly data refresh) |
+| **[dotfiles](https://github.com/thanks2music/dotfiles)** | My dev environment, restorable on a new Mac via `setup.sh` | Shell · Zsh |
+| **avengers** *(private)* | Monorepo for my AI tooling — plugin marketplace, skills, subagents | Shell · Python · release-please CI |
 
 ---
 
@@ -57,9 +56,9 @@ What I've actually been working on over the past year:
 
 | Area | Stack |
 |---|---|
-| **Languages** | TypeScript · PHP · JavaScript · Shell |
+| **Languages** | TypeScript · PHP · JavaScript · Python · Shell |
 | **Frontend** | Next.js (App Router) · React · Tailwind CSS · Zod · SWR |
-| **Runtime / Tooling** | Node.js · Bun · pnpm · Turborepo |
+| **Runtime / Tooling** | Node.js · Bun · pnpm · Turborepo · Biome |
 | **Backend** | Laravel · Express · Firebase Functions · Drizzle ORM · PostgreSQL · Supabase |
 | **AWS** | ECS Fargate · ALB · RDS · ElastiCache · CloudFront · Lambda@Edge · WAF · SES · Secrets Manager · VPC · IAM/OIDC |
 | **Other Cloud** | Google Cloud (Cloud Run · Functions gen2 · Firebase) · Cloudflare Workers/R2 · Vercel |
